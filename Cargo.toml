@@ -1,0 +1,21 @@
+[package]
+name = "tview"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+base64 = "0.23.1"
+crossterm = "0.29.0"
+flate2 = "1.1.10"
+hayro = "0.8.0"
+notify = "8.2.1"
+# hayro rasterizes through vello_cpu; this lets one page use several cores.
+vello_cpu = { version = "0.3", features = ["multithreading"] }
+
+# Rendering and compression are unusably slow unoptimized, so `cargo run` optimizes them too.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
